@@ -1,0 +1,188 @@
+.tabs-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dash-top {
+margin-top: 4.5rem;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1.5px solid #e8ddd4;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7a6555;
+  cursor: pointer;
+  transition: all .2s;
+}
+.tab-btn.active {
+  background: #3b2a1a;
+  color: #fff;
+  border-color: #3b2a1a;
+}
+.tab-count {
+  background: rgba(255,255,255,.2);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+.tab-btn:not(.active) .tab-count {
+  background: #f0e8e0;
+  color: #7a6555;
+}
+
+.filters-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 9px 14px;
+  border: 1.5px solid #e8ddd4;
+  border-radius: 999px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  min-width: 220px;
+}
+
+.filter-group { display: flex; gap: 6px; }
+.filter-btn {
+  padding: 7px 14px;
+  border: 1.5px solid #e8ddd4;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  color: #7a6555;
+  transition: all .15s;
+}
+.filter-btn.active, .filter-btn:hover { background: #f0e8e0; }
+
+.results-lbl { font-size: 13px; color: #b0a090; margin-bottom: 12px; }
+
+/* Table */
+.widget {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #f0e8e0;
+  overflow: hidden;
+}
+
+.histo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.histo-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: #faf6f2;
+  color: #b0a090;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-bottom: 1px solid #f0e8e0;
+}
+.histo-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f5f0eb;
+  vertical-align: middle;
+  color: #3b2a1a;
+}
+.histo-table tr:last-child td { border-bottom: none; }
+.histo-table tr:hover td { background: #faf6f2; }
+
+.id-cell    { color: #b0a090; font-size: 12px; }
+.cell-main  { font-weight: 500; }
+.cell-sub   { font-size: 12px; color: #b0a090; margin-top: 2px; }
+
+.place-badge {
+  display: inline-block;
+  background: #f0e8e0;
+  color: #7a6555;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.statut-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.statut--active   { background: #e8f5e9; color: #2e7d32; }
+.statut--annulee  { background: #fdecea; color: #c62828; }
+.statut--terminee { background: #f0e8e0; color: #7a6555; }
+.statut--expiree  { background: #fff3e0; color: #e65100; }
+
+/* Actions */
+.action-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f5f0eb;
+}
+.action-item:last-child { border-bottom: none; }
+.action-item:hover { background: #faf6f2; }
+
+.action-dot-lg { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.action-info   { flex: 1; }
+.action-user   { font-weight: 600; color: #3b2a1a; font-size: 14px; }
+.action-detail { font-size: 13px; color: #7a6555; margin-top: 2px; }
+.action-time   { font-size: 11px; color: #b0a090; margin-top: 4px; }
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: #b0a090;
+  font-size: 14px;
+}
+.equip-list { display: flex; gap: 6px; flex-wrap: wrap; }
+.equip-tag {
+  background: #f0e8e0;
+  color: #7a6555;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.statut--hors_service { background: #fff3e0; color: #e65100; }
+.statut--occupee      { background: #fdecea; color: #c62828; }
+.statut--libre        { background: #e8f5e9; color: #2e7d32; }
+.dash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: #3b2a1a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .2s;
+  height: fit-content;
+}
+.export-btn:hover { background: #5a3e28; }

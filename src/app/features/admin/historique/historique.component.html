@@ -1,0 +1,189 @@
+<div class="dash-page">
+
+  <!-- En-tête -->
+
+      <div class="dash-top">
+      <div>
+           <h1 class="welcome-title">Histo<em>rique</em></h1>
+      </div>
+      <button class="export-btn" (click)="exportPdf()">
+           ⬇ Exporter PDF
+       </button>
+      </div>
+   
+
+  <!-- Tabs -->
+  <div class="tabs-row">
+    <button class="tab-btn" [class.active]="activeTab === 'reservations'"
+            (click)="activeTab = 'reservations'">
+      📅 Réservations
+      <span class="tab-count">{{ reservations.length }}</span>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'actions'"
+            (click)="activeTab = 'actions'">
+      ⚡ Actions admin
+      <span class="tab-count">{{ actions.length }}</span>
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'places'"
+            (click)="activeTab = 'places'">
+      🪑 Places
+      <span class="tab-count">{{ places.length }}</span>
+    </button>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-bar">
+    <input class="search-input" type="text"
+           placeholder="Rechercher…" [(ngModel)]="searchQuery" />
+
+    @if (activeTab === 'reservations') {
+      <div class="filter-group">
+        <button class="filter-btn" [class.active]="filterStatut === 'tous'"
+                (click)="filterStatut = 'tous'">Tous</button>
+        <button class="filter-btn filter-btn--green"
+                [class.active]="filterStatut === 'ACTIVE'"
+                (click)="filterStatut = 'ACTIVE'">Active</button>
+        <button class="filter-btn filter-btn--muted"
+                [class.active]="filterStatut === 'ANNULEE'"
+                (click)="filterStatut = 'ANNULEE'">Annulée</button>
+        <button class="filter-btn filter-btn--amber"
+                [class.active]="filterStatut === 'TERMINEE'"
+                (click)="filterStatut = 'TERMINEE'">Terminée</button>
+      </div>
+    }
+
+    @if (activeTab === 'places') {
+      <div class="filter-group">
+        <button class="filter-btn" [class.active]="filterStatutPlace === 'tous'"
+                (click)="filterStatutPlace = 'tous'">Toutes</button>
+        <button class="filter-btn filter-btn--green"
+                [class.active]="filterStatutPlace === 'LIBRE'"
+                (click)="filterStatutPlace = 'LIBRE'">Libre</button>
+        <button class="filter-btn filter-btn--amber"
+                [class.active]="filterStatutPlace === 'OCCUPEE'"
+                (click)="filterStatutPlace = 'OCCUPEE'">Occupée</button>
+        <button class="filter-btn filter-btn--muted"
+                [class.active]="filterStatutPlace === 'HORS_SERVICE'"
+                (click)="filterStatutPlace = 'HORS_SERVICE'">Hors service</button>
+      </div>
+    }
+  </div>
+
+  @if (isLoading) {
+    <div class="empty-state">Chargement…</div>
+  }
+
+  <!-- ══ TAB RÉSERVATIONS ══ -->
+  @if (!isLoading && activeTab === 'reservations') {
+    <p class="results-lbl">{{ filteredReservations.length }} réservation(s)</p>
+    <div class="widget">
+      <table class="histo-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Étudiant</th>
+            <th>Place · Salle</th>
+            <th>Début</th>
+            <th>Fin</th>
+            <th>Statut</th>
+            <th>Check-in</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of filteredReservations; track r.id) {
+            <tr>
+              <td class="id-cell">{{ r.id }}</td>
+              <td>
+                <div class="cell-main">{{ r.etudiant }}</div>
+                <div class="cell-sub">{{ r.email }}</div>
+              </td>
+              <td>
+                <span class="place-badge">{{ r.place }}</span>
+                <span class="cell-sub">{{ r.salle }}</span>
+              </td>
+              <td class="cell-sub">{{ formatDate(r.date_debut) }}</td>
+              <td class="cell-sub">{{ formatDate(r.date_fin) }}</td>
+              <td>
+                <span class="statut-tag" [class]="'statut--' + r.statut.toLowerCase()">
+                  {{ statutLabel(r.statut) }}
+                </span>
+              </td>
+              <td class="cell-sub">{{ r.statut_checkin }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (filteredReservations.length === 0) {
+        <div class="empty-state">Aucune réservation trouvée</div>
+      }
+    </div>
+  }
+
+  <!-- ══ TAB ACTIONS ADMIN ══ -->
+  @if (!isLoading && activeTab === 'actions') {
+    <p class="results-lbl">{{ filteredActions.length }} action(s)</p>
+    <div class="widget">
+      @for (a of filteredActions; track a.date) {
+        <div class="action-item">
+          <div class="action-dot-lg">{{ actionIcon(a.type) }}</div>
+          <div class="action-info">
+            <div class="action-user">{{ a.cible }}</div>
+            <div class="action-detail">{{ a.detail }} · <span class="cell-sub">{{ a.email }}</span></div>
+            <div class="action-time">{{ formatDate(a.date) }}</div>
+          </div>
+        </div>
+      }
+      @if (filteredActions.length === 0) {
+        <div class="empty-state">Aucune action trouvée</div>
+      }
+    </div>
+  }
+
+  <!-- ══ TAB PLACES ══ -->
+  @if (!isLoading && activeTab === 'places') {
+    <p class="results-lbl">{{ filteredPlaces.length }} place(s)</p>
+    <div class="widget">
+      <table class="histo-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Numéro</th>
+            <th>Salle</th>
+            <th>Étage</th>
+            <th>Équipements</th>
+            <th>Statut</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of filteredPlaces; track p.id) {
+            <tr>
+              <td class="id-cell">{{ p.id }}</td>
+              <td><span class="place-badge">{{ p.numero }}</span></td>
+              <td class="cell-main">{{ p.salle }}</td>
+              <td class="cell-sub">Étage {{ p.etage }}</td>
+              <td>
+                <div class="equip-list">
+                  @for (eq of equipToArray(p.equipements); track eq) {
+                    <span class="equip-tag">{{ eq }}</span>
+                  }
+                  @if (equipToArray(p.equipements).length === 0) {
+                    <span class="cell-sub">—</span>
+                  }
+                </div>
+              </td>
+              <td>
+                <span class="statut-tag" [class]="'statut--' + p.statut.toLowerCase()">
+                  {{ statutPlaceLabel(p.statut) }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      @if (filteredPlaces.length === 0) {
+        <div class="empty-state">Aucune place trouvée</div>
+      }
+    </div>
+  }
+
+</div>

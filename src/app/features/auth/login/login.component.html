@@ -1,0 +1,92 @@
+<div class="auth-page">
+
+  <!-- Left panel (illustration) -->
+  <div class="auth-left">
+    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=900&q=80"
+         alt="Bibliothèque" class="auth-left-img" />
+    <div class="auth-left-overlay">
+      <div class="auth-left-content">
+        <div class="auth-logo"><span>StudyPlace</span></div>
+        <blockquote class="auth-quote">
+          "L'éducation est l'arme la plus puissante que vous puissiez utiliser pour changer le monde."
+        </blockquote>
+        <cite class="auth-cite">— Nelson Mandela</cite>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel (form) -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      <div class="auth-header">
+        <p class="eyebrow">Bon retour </p>
+        <h1 class="auth-title">Connectez-vous</h1>
+        <p class="auth-sub">
+          Pas encore de compte ?
+          <a routerLink="/register" class="auth-link">Inscrivez-vous</a>
+        </p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
+
+        <!-- Email -->
+        <div class="field-group" [class.error]="email.invalid && email.touched">
+          <label class="field-label" for="email">Adresse email</label>
+          <div class="field-input-wrap">
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              class="field-input"
+              placeholder="exemple@ister.fr"
+              autocomplete="email" />
+          </div>
+          <span class="field-error" *ngIf="email.hasError('required') && email.touched">L'email est requis</span>
+          <span class="field-error" *ngIf="email.hasError('email') && email.touched">Format d'email invalide</span>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group" [class.error]="password.invalid && password.touched">
+          <div class="field-label-row">
+            <label class="field-label" for="password">Mot de passe</label>
+            <a href="#" class="auth-link" style="font-size:12px">Mot de passe oublié ?</a>
+          </div>
+          <div class="field-input-wrap">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              class="field-input"
+              placeholder="Le mot de passe"
+              autocomplete="current-password" />
+            <button type="button" class="toggle-pw" (click)="togglePassword()">
+            </button>
+          </div>
+          <span class="field-error" *ngIf="password.hasError('required') && password.touched">Le mot de passe est requis</span>
+        </div>
+
+        <!-- Remember me -->
+        <div class="remember-row">
+          <label class="checkbox-wrap">
+            <input type="checkbox" formControlName="remember" class="checkbox-input" />
+            <span class="checkbox-custom"></span>
+            <span class="checkbox-label">Se souvenir de moi</span>
+          </label>
+        </div>
+
+        <!-- Error message -->
+        <div class="form-error-banner" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary submit-btn" [disabled]="isLoading">
+          <span *ngIf="isLoading" class="spinner"></span>
+          {{ isLoading ? 'Connexion…' : 'Se connecter' }}
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>

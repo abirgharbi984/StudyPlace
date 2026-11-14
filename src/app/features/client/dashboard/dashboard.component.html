@@ -1,0 +1,159 @@
+<!-- src/app/features/client/dashboard/dashboard.component.html -->
+<div class="dash-page">
+
+  <!-- ══ ÉTAT : CHARGEMENT ══ -->
+  @if (isLoading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement de votre tableau de bord…</p>
+    </div>
+  }
+
+  <!-- ══ ÉTAT : ERREUR ══ -->
+  @if (!isLoading && hasError) {
+    <div class="error-state">
+      <p>⚠️ Impossible de charger les données. Vérifiez votre connexion.</p>
+      <button class="btn-retry" (click)="loadDashboard()">Réessayer</button>
+    </div>
+  }
+
+  <!-- ══ CONTENU PRINCIPAL ══ -->
+  @if (!isLoading && !hasError) {
+
+    <!-- ── EN-TÊTE ── -->
+    <div class="dash-top">
+      <div>
+        <p class="welcome-lbl">Bon après-midi, {{ userName }} </p>
+        <h1 class="welcome-title">Votre espace<br><em>d'apprentissage</em></h1>
+      </div>
+      <div class="streak-block">
+        <div class="streak-flame">🔥</div>
+        <div>
+          <div class="streak-num">{{ streakDays }}</div>
+          <div class="streak-lbl">jours consécutifs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STATISTIQUES ── -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val">{{ hoursThisWeek }}<span class="stat-unit">h</span></div>
+        <div class="stat-lbl">cette semaine</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">{{ focusScore }}<span class="stat-unit">%</span></div>
+        <div class="stat-lbl">score focus</div>
+        <div class="score-bar">
+          <div class="score-fill" [style.width.%]="scoreFillWidth"></div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val fav-seat">{{ favoriteSeat }}</div>
+        <div class="stat-lbl">place favorite</div>
+      </div>
+    </div>
+
+    <!-- ── GRILLE PRINCIPALE ── -->
+    <div class="main-grid">
+      <div class="left-col">
+
+        <!-- Graphique hebdomadaire -->
+        <div class="widget">
+          <div class="widget-header">
+            <h2 class="widget-title">Activité hebdomadaire</h2>
+            <span class="tag tag-terra">Cette semaine</span>
+          </div>
+          <div class="chart-area">
+            @for (day of weekData; track day.day; let i = $index) {
+              <div class="chart-col">
+                <div class="bar-wrap">
+                  <div
+                    class="bar"
+                    [class.today]="i === todayIndex"
+                    [style.height.%]="barHeight(day.hours)"
+                  ></div>
+                </div>
+                <span class="bar-lbl">{{ day.day }}</span>
+                <span class="bar-val">{{ day.hours }}h</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Liste des réservations -->
+        <div class="widget">
+          <div class="widget-header">
+            <h2 class="widget-title">Mes réservations</h2>
+            <a class="widget-link" routerLink="/client/reservation">+ Nouvelle</a>
+          </div>
+
+          @if (reservations.length === 0) {
+            <div class="empty-reservations">
+              <p>Aucune réservation active pour le moment.</p>
+              <a routerLink="/client/reservation" class="btn-new-res">Réserver une place</a>
+            </div>
+          }
+
+          @for (res of reservations; track res.id) {
+            <div class="res-card" [class.today-res]="res.statut_checkin === 'CONFIRME'">
+              <div class="res-badge">{{ res.place_numero }}</div>
+              <div class="res-info">
+                <div class="res-name">{{ res.salle_nom }} · Étage {{ res.salle_etage }}</div>
+                <div class="res-time">{{ formatReservationTime(res) }}</div>
+                @if (res.equipements) {
+                  <div class="res-equip">{{ res.equipements }}</div>
+                }
+              </div>
+              <span class="tag" [ngClass]="statusClass(res)">
+                {{ statusLabel(res) }}
+              </span>
+            </div>
+          }
+        </div>
+
+      </div>
+
+      <!-- Colonne droite -->
+      <div class="right-col">
+        <div>
+          <p class="sb-section-lbl">✦ Citation du jour</p>
+          <div class="quote-card">
+            <div class="quote-deco">"</div>
+            <p class="quote-text">{{ currentQuote.text }}</p>
+            <div class="quote-footer">
+              <span class="quote-author">— {{ currentQuote.author }}</span>
+              <span class="tag tag-terra">{{ currentQuote.category }}</span>
+            </div>
+            <button class="quote-refresh" (click)="nextQuote()" title="Nouvelle citation">↻</button>
+          </div>
+        </div>
+
+        <!-- Résumé rapide des sessions -->
+        <div class="widget mt-4">
+          <div class="widget-header">
+            <h2 class="widget-title">Résumé</h2>
+          </div>
+          <div class="summary-list">
+            <div class="summary-item">
+              <span class="summary-icon">📅</span>
+              <span class="summary-label">Sessions cette semaine</span>
+              <span class="summary-val">{{ sessionsThisWeek }}</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-icon">⏱️</span>
+              <span class="summary-label">Heures d'étude</span>
+              <span class="summary-val">{{ hoursThisWeek }}h</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-icon">🎯</span>
+              <span class="summary-label">Place préférée</span>
+              <span class="summary-val">{{ favoriteSeat }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  }<!-- fin @if !isLoading && !hasError -->
+</div>

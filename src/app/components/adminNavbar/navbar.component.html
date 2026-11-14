@@ -1,0 +1,22 @@
+<nav>
+  <div class="nav-inner">
+    <a class="logo" routerLink="/admin/dashboard">
+      <span class="logo-text">StudyPlace</span>
+      <span class="logo-badge">Admin</span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" routerLink="/admin/dashboard"    routerLinkActive="active">Tableau de bord</a>
+      <a class="nav-link" routerLink="/admin/utilisateurs" routerLinkActive="active">Utilisateurs</a>
+      <a class="nav-link" routerLink="/admin/reservations" routerLinkActive="active">Réservations</a>
+      <a class="nav-link" routerLink="/admin/places" routerLinkActive="active">Places</a>
+      <a class="nav-link" routerLink="/admin/historique" routerLinkActive="active">Historique</a>
+    </div>
+    <div class="nav-right">
+      <app-admin-notifications></app-admin-notifications> <!-- Nouvelle composante pour les notifications -->
+      <button class="logout-btn" (click)="logout()">
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>

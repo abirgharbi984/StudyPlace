@@ -1,0 +1,39 @@
+<nav>
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a class="logo" routerLink="/home">
+      <span class="logo-text">StudyPlace</span>
+    </a>
+
+    <!-- Nav Links -->
+    <div class="nav-links">
+      <a class="nav-link"
+         routerLink="/home"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Accueil
+      </a>
+      <a class="nav-link"
+         routerLink="/howWorks"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Comment ça marche ?
+      </a>
+      <a class="nav-link"
+         routerLink="/contact"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Contact
+      </a>
+    </div>
+
+    <!-- Right actions -->
+    <div class="nav-actions">
+      <a class="btn btn-soft" routerLink="/login">Se connecter</a>
+      <a class="btn btn-primary" routerLink="/register">S'inscrire</a>
+    </div>
+
+  </div>
+</nav>
+<router-outlet></router-outlet>

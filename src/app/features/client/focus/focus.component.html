@@ -1,0 +1,104 @@
+<div class="focus-page">
+
+  <!-- Fond -->
+  <div class="focus-bg">
+    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1400&q=80" alt="" class="focus-bg-img" />
+    <div class="focus-bg-overlay"></div>
+  </div>
+
+  <div class="focus-layout">
+
+    <!-- Sidebar gauche : modes + pomodoros -->
+    <aside class="focus-sidebar">
+      <a routerLink="/client/dashboard" class="back-link">← Tableau de bord</a>
+
+      <div class="sidebar-block">
+        <p class="sidebar-label">Mode</p>
+        @for (mode of modes; track mode.id) {
+          <button class="mode-btn" [class.active]="activeMode() === mode.id"
+                  (click)="setMode(mode.id)">
+            {{ mode.label }}
+          </button>
+        }
+      </div>
+
+      <div class="sidebar-block">
+        <p class="sidebar-label">Pomodoros aujourd'hui</p>
+        <div class="pomo-dots">
+          @for (i of pomodoroRange; track i) {
+            <div class="pomo-dot" [class.done]="i <= completedPomodoros()"></div>
+          }
+        </div>
+        <p class="pomo-count">{{ completedPomodoros() }} / 8 complétés</p>
+      </div>
+    </aside>
+
+    <!-- Centre : timer -->
+    <main class="focus-center">
+
+      <div class="mode-label-top">
+        @if (activeMode() === 'pomodoro')   { Concentration }
+        @if (activeMode() === 'shortbreak') { Pause courte }
+        @if (activeMode() === 'longbreak')  { Pause longue }
+      </div>
+
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 220 220">
+          <circle class="ring-track" cx="110" cy="110" r="96" />
+          <circle class="ring-fill"  cx="110" cy="110" r="96"
+            [style.strokeDashoffset]="ringOffset()"/>
+        </svg>
+        <div class="timer-inner">
+          <div class="timer-display">{{ pad(minutes()) }}:{{ pad(seconds()) }}</div>
+          <div class="timer-state">{{ running() ? 'En cours…' : 'En attente' }}</div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="ctrl-btn" (click)="reset()" title="Réinitialiser">↺</button>
+        <button class="ctrl-btn primary" (click)="toggle()">
+          {{ running() ? '⏸ Pause' : '▶ Démarrer' }}
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Sidebar droite : ambiances -->
+    <aside class="focus-tips">
+      <div class="sidebar-block">
+        <p class="sidebar-label">Ambiance sonore</p>
+        @for (amb of ambients; track amb.id) {
+          <button class="amb-btn" [class.active]="activeAmbient() === amb.id"
+                  (click)="setAmbient(amb.id)">
+            <span class="amb-icon">{{ amb.icon }}</span>
+            <span>{{ amb.label }}</span>
+            @if (activeAmbient() === amb.id && amb.id !== 'none') {
+              <span class="amb-playing">▶</span>
+            }
+          </button>
+        }
+      </div>
+
+      <div class="session-info">
+        <p class="sidebar-label">Session</p>
+        <div class="sess-row">
+          <span>Mode actuel</span>
+          <strong>
+            @if (activeMode() === 'pomodoro')   { Pomodoro }
+            @if (activeMode() === 'shortbreak') { Pause courte }
+            @if (activeMode() === 'longbreak')  { Pause longue }
+          </strong>
+        </div>
+        <div class="sess-row">
+          <span>Temps restant</span>
+          <strong>{{ pad(minutes()) }}:{{ pad(seconds()) }}</strong>
+        </div>
+        <div class="sess-row">
+          <span>Complétés</span>
+          <strong>{{ completedPomodoros() }} 🍅</strong>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>

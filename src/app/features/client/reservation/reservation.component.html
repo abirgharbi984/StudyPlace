@@ -1,0 +1,252 @@
+<div class="map-page">
+  <div class="map-header">
+    <div class="map-header-inner">
+      <div>
+        <p class="eyebrow">Plan interactif</p>
+        <h1 class="map-title">Choisissez votre place</h1>
+      </div>
+      <div class="hstats">
+        <div>
+          <span class="hn">{{ totalAvailableSeats }}</span>
+          <span class="hl">libres</span>
+        </div>
+        <div class="hsep"></div>
+        <div>
+          <span class="hn">{{ seats.length }}</span>
+          <span class="hl">au total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Chargement des places…</p>
+    </div>
+  }
+
+  @if (errorMsg && !isLoading) {
+    <div class="error-banner">{{ errorMsg }}</div>
+  }
+
+  @if (!isLoading && !errorMsg) {
+    <div class="map-body">
+
+      <!-- Sidebar gauche -->
+      <aside class="zones-sidebar">
+
+        @if (salles.length > 0) {
+          <div class="zone-tabs">
+            <p class="sb-label">Salles</p>
+            @for (salle of salles; track salle.id) {
+              <button
+                class="zone-tab"
+                [class.active]="salle.id === selectedSalleId"
+                (click)="switchSalle(salle.id)">
+                {{ salle.nom }}
+                <span class="etage-chip">Ét. {{ salle.etage }}</span>
+              </button>
+            }
+          </div>
+        }
+
+        <div class="legend">
+          <p class="sb-label">Légende</p>
+          <div class="leg-item"><div class="ldot g"></div>Disponible</div>
+          <div class="leg-item"><div class="ldot b"></div>Sélectionnée</div>
+          <div class="leg-item"><div class="ldot o"></div>Réservée (check-in en attente)</div>
+          <div class="leg-item"><div class="ldot r"></div>Occupée</div>
+        </div>
+      </aside>
+
+      <!-- Centre -->
+      <main class="map-center">
+        <div class="seats-wrap">
+          <img [src]="img" class="zone-banner-img" alt="Zone banner">
+          <div class="seats-stage">
+            <div class="stage-lbl">
+              {{ salleCourante()?.nom ?? 'Bibliothèque' }} — Entrée principale
+            </div>
+          </div>
+
+          @if (seats.length === 0) {
+            <div class="empty-state"><p>Aucune place dans cette salle.</p></div>
+          }
+
+          <div class="seats-grid">
+            @for (seat of seats; track seat.id) {
+              <button
+                class="seat"
+                [class.av]="seat.status === 'available'"
+                [class.oc]="seat.status === 'occupied'"
+                [class.rs]="seat.status === 'reserved'"
+                [class.sl]="seat.id === selectedSeat?.id"
+                [disabled]="seat.status !== 'available'"
+                (click)="selectSeat(seat)">
+                <span>{{ seat.numero }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Réservations EN ATTENTE de check-in -->
+        @if (reservationsEnAttente.length > 0) {
+          <div class="mes-resa-section">
+            <p class="sb-label">⏳ En attente de check-in</p>
+            <div class="resa-list">
+              @for (resa of reservationsEnAttente; track resa.id) {
+                <div class="resa-card resa-card--pending">
+                  <div class="resa-card-left">
+                    <span class="resa-place">{{ resa.place_numero }}</span>
+                    <span class="resa-salle">{{ resa.salle_nom }} – Ét. {{ resa.salle_etage }}</span>
+                  </div>
+                  <div class="resa-card-center">
+                    <span class="resa-date">{{ formatDate(resa.date_debut) }}</span>
+                    <span class="resa-arrow">→</span>
+                    <span class="resa-date">{{ formatDate(resa.date_fin) }}</span>
+                  </div>
+                  <div class="resa-card-right">
+                    <!-- Countdown -->
+                    <div class="countdown-wrap">
+                      <span class="countdown-label">Expire dans</span>
+                      <span class="countdown" [class.urgent]="countdowns[resa.id] < '05:00'">
+                        {{ countdowns[resa.id] ?? '—' }}
+                      </span>
+                    </div>
+                    <!-- Bouton J'arrive -->
+                    <button
+                      class="btn-arrive"
+                      [disabled]="isCheckingIn"
+                      (click)="confirmerArrivee(resa)">
+                      @if (isCheckingIn) { … }
+                      @else { ✅ J'arrive }
+                    </button>
+                    <button class="btn-annuler" (click)="annulerReservation(resa)">
+                      Annuler
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Réservations CONFIRMÉES (check-in fait) -->
+        @if (reservationsConfirmees.length > 0) {
+          <div class="mes-resa-section">
+            <p class="sb-label">✅ Places occupées</p>
+            <div class="resa-list">
+              @for (resa of reservationsConfirmees; track resa.id) {
+                <div class="resa-card resa-card--confirmed">
+                  <div class="resa-card-left">
+                    <span class="resa-place">{{ resa.place_numero }}</span>
+                    <span class="resa-salle">{{ resa.salle_nom }} – Ét. {{ resa.salle_etage }}</span>
+                  </div>
+                  <div class="resa-card-center">
+                    <span class="resa-date">{{ formatDate(resa.date_debut) }}</span>
+                    <span class="resa-arrow">→</span>
+                    <span class="resa-date">{{ formatDate(resa.date_fin) }}</span>
+                  </div>
+                  <div class="resa-card-right">
+                    <span class="checkin-badge confirmed">✓ Check-in confirmé</span>
+                    <button class="btn-annuler" (click)="annulerReservation(resa)">
+                      Libérer
+                    </button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </main>
+
+      <!-- Sidebar droite : panneau de réservation -->
+      <aside class="booking-sidebar">
+
+        @if (!selectedSeat && !bookingConfirmed) {
+          <div class="bk-empty">
+            <p class="bk-empty-title">Sélectionnez une place</p>
+            <p class="bk-empty-sub">Cliquez sur une case verte pour réserver.</p>
+          </div>
+        }
+
+        @if (selectedSeat && !bookingConfirmed) {
+          <div class="bk-panel">
+            <div class="seat-badge">
+              <span class="seat-big">{{ selectedSeat.numero }}</span>
+              <span class="tag tag-green">Disponible</span>
+            </div>
+            <div class="amenities">
+              <span class="amenity">Wi-Fi inclus</span>
+              @if (selectedSeatHasWindow) { <span class="amenity">Vue fenêtre</span> }
+              @if (selectedSeatHasOutlet) { <span class="amenity">Prise électrique</span> }
+            </div>
+
+            <div class="p-section">
+              <p class="p-lbl">Créneau</p>
+              <div class="time-grid">
+                @for (slot of availableSlots; track slot.time) {
+                  <button
+                    class="time-btn"
+                    [class.sel]="slot.time === selectedSlot"
+                    [disabled]="slot.taken"
+                    (click)="selectTimeSlot(slot.time)">
+                    {{ slot.time }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="p-section">
+              <p class="p-lbl">Durée</p>
+              <div class="dur-row">
+                @for (duration of durations; track duration) {
+                  <button
+                    class="dur-btn"
+                    [class.sel]="duration === selectedDuration"
+                    (click)="selectDuration(duration)">
+                    {{ duration }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="p-summary">
+              <div class="sum-row"><span>Créneau</span><strong>{{ selectedSlot }}</strong></div>
+              <div class="sum-row"><span>Durée</span><strong>{{ selectedDuration }}</strong></div>
+              <div class="sum-row"><span>Salle</span><strong>{{ salleCourante()?.nom }}</strong></div>
+            </div>
+
+            <div class="checkin-info">
+              ⚠️ Après confirmation, vous avez <strong>30 min</strong> pour faire votre check-in.
+            </div>
+
+            <button
+              class="btn btn-primary confirm-btn"
+              [disabled]="isSubmitting"
+              (click)="confirmBooking()">
+              @if (isSubmitting) { Réservation… }
+              @else { ✓ Confirmer la réservation }
+            </button>
+            <button class="cancel-lnk" (click)="clearSeat()">Annuler</button>
+          </div>
+        }
+
+        @if (bookingConfirmed) {
+          <div class="bk-confirmed">
+            <div class="bk-conf-icon">🎉</div>
+            <h3 class="bk-conf-title">Réservé !</h3>
+            <p class="bk-conf-sub">Place <strong>{{ selectedSeat?.numero }}</strong> réservée.</p>
+            <p class="bk-conf-hint">Appuyez sur <strong>J'arrive</strong> quand vous êtes sur place.<br>Vous avez <strong>30 min</strong> pour valider.</p>
+          </div>
+        }
+
+      </aside>
+    </div>
+  }
+</div>
+
+@if (toastMessage) {
+  <div class="toast">{{ toastMessage }}</div>
+}

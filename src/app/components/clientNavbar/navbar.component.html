@@ -1,0 +1,61 @@
+<nav>
+  <div class="nav-inner">
+
+    <a class="logo" routerLink="/home">StudyPlace</a>
+
+    <div class="nav-links">
+      <a class="nav-link" routerLink="/client/dashboard"   routerLinkActive="active">Tableau de bord</a>
+      <a class="nav-link" routerLink="/client/reservation" routerLinkActive="active">Réservé</a>
+      <a class="nav-link" routerLink="/client/focus"  routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Mode focus</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="bell-wrap">
+        <button class="bell-btn" [class.open]="panelOpen()" (click)="toggle($event)">
+          <svg class="bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          @if (unread > 0) {
+            <span class="bell-badge">{{ unread > 9 ? '9+' : unread }}</span>
+          }
+        </button>
+        @if (panelOpen()) {
+          <div class="notif-panel" (click)="$event.stopPropagation()">
+            <div class="panel-head">
+              <div class="panel-title-row">
+                <span class="panel-title">Notifications</span>
+                @if (unread > 0) {
+                  <span class="panel-count">{{ unread }} non lue{{ unread > 1 ? 's' : '' }}</span>
+                }
+              </div>
+              @if (unread > 0) {
+                <button class="mark-all" (click)="markAll()">Tout marquer lu</button>
+              }
+            </div>
+            <div class="panel-list">
+              @if (notifs().length === 0) {
+                <div class="panel-empty"><p>Aucune notification</p></div>
+              }
+              @for (n of notifs(); track n.id) {
+                <div class="notif-item" [class.unread]="!n.read" (click)="markRead(n.id)">
+                  <div class="notif-body">
+                    <p class="notif-title">{{ n.title }}</p>
+                    <p class="notif-desc">{{ n.desc }}</p>
+                    <p class="notif-time">{{ n.time }}</p>
+                  </div>
+                  <div class="notif-side">
+                    @if (!n.read) { <span class="unread-dot"></span> }
+                    <button class="dismiss-x" (click)="dismiss(n.id, $event)">✕</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</nav>
+<router-outlet></router-outlet>

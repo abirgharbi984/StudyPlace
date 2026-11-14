@@ -1,0 +1,129 @@
+<div class="page">
+
+  <!-- ══ EN-TÊTE ══ -->
+  <div class="page-top">
+    <div>
+      <p class="eyebrow">Gestion</p>
+      <h1 class="page-title">Réservations</h1>
+    </div>
+    <div class="summary-badges">
+      <div class="sum-badge sum-badge--green">
+        <span class="sum-num">{{ countByStatut('confirmee') }}</span>
+        <span class="sum-lbl">Confirmées</span>
+      </div>
+      <div class="sum-badge sum-badge--amber">
+        <span class="sum-num">{{ countByStatut('en_attente') }}</span>
+        <span class="sum-lbl">En attente</span>
+      </div>
+      <div class="sum-badge sum-badge--muted">
+        <span class="sum-num">{{ countByStatut('annulee') }}</span>
+        <span class="sum-lbl">Annulées</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FILTRES ══ -->
+  <div class="filters-bar">
+    <div class="search-wrap">
+      <input
+        class="search-input"
+        type="text"
+        placeholder="Rechercher par étudiant, place, zone…"
+        [(ngModel)]="searchQuery"
+      />
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn" [class.active]="filterStatut === 'tous'"       (click)="filterStatut = 'tous'">Tous</button>
+      <button class="filter-btn filter-btn--green" [class.active]="filterStatut === 'confirmee'"  (click)="filterStatut = 'confirmee'">Confirmées</button>
+      <button class="filter-btn filter-btn--amber" [class.active]="filterStatut === 'en_attente'" (click)="filterStatut = 'en_attente'">En attente</button>
+      <button class="filter-btn filter-btn--muted" [class.active]="filterStatut === 'annulee'"    (click)="filterStatut = 'annulee'">Annulées</button>
+    </div>
+
+    <div class="filter-group">
+    <button class="filter-btn" [class.active]="filterZone === 'tous'" (click)="filterZone = 'tous'">
+        Toutes zones
+    </button>
+    <button class="filter-btn" [class.active]="filterZone === 'Fenetre'" (click)="filterZone = 'Fenetre'">
+        Fenêtre
+    </button>
+    <button class="filter-btn" [class.active]="filterZone === 'Brise'" (click)="filterZone = 'Brise'">
+        Brise
+    </button>
+    </div>
+  </div>
+
+  <p class="results-lbl">{{ filteredReservations.length }} réservation(s)</p>
+
+  <!-- ══ CARDS RÉSERVATIONS ══ -->
+  <div class="reservations-grid">
+    @for (res of filteredReservations; track res.id) {
+      <div class="res-card" [class]="'res-card--' + res.statut">
+
+        <!-- Badge place -->
+        <div class="res-card-top">
+          <div class="place-badge">{{ res.place }}</div>
+          <span class="statut-tag" [class]="'statut--' + res.statut">
+            @if (res.statut === 'confirmee')  { Confirmée  }
+            @if (res.statut === 'en_attente') { En attente }
+            @if (res.statut === 'annulee')    { Annulée    }
+          </span>
+        </div>
+
+        <!-- Infos étudiant -->
+        <div class="res-student">
+   <div class="student-avatar">{{ res.etudiant?.[0] ?? '?' }}</div>
+          <div>
+            <div class="student-name">{{ res.etudiant }}</div>
+            <div class="student-email">{{ res.email }}</div>
+          </div>
+        </div>
+
+        <!-- Détails réservation -->
+        <div class="res-details">
+          <div class="res-detail-item">
+            <span>Zone {{ res.zone }}</span>
+          </div>
+          <div class="res-detail-item">
+            <span>{{ res.date }}</span>
+          </div>
+          <div class="res-detail-item">
+            <span>{{ res.heure }} · {{ res.duree }}</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="res-actions">
+          @if (res.statut !== 'confirmee') {
+            <button class="btn-resa btn-resa--confirm" (click)="updateStatut(res, 'confirmee')">
+               Confirmer
+            </button>
+          }
+          @if (res.statut !== 'en_attente' && res.statut !== 'annulee') {
+            <button class="btn-resa btn-resa--attente" (click)="updateStatut(res, 'en_attente')">
+               Mettre en attente
+            </button>
+          }
+          @if (res.statut !== 'annulee') {
+            <button class="btn-resa btn-resa--annuler" (click)="updateStatut(res, 'annulee')">
+               Annuler
+            </button>
+          }
+        </div>
+
+      </div>
+    }
+  </div>
+
+  @if (filteredReservations.length === 0) {
+    <div class="empty-state">
+      <p>Aucune réservation trouvée</p>
+    </div>
+  }
+
+</div>
+
+<!-- ══ TOAST ══ -->
+@if (toastMessage) {
+  <div class="toast">{{ toastMessage }}</div>
+}

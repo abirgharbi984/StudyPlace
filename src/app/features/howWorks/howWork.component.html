@@ -1,0 +1,107 @@
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hiw-hero">
+  <div class="hiw-hero-inner">
+    <p class="eyebrow">✦ Guide complet</p>
+    <h1 class="hiw-title">Comment fonctionne <em>StudyPlace</em> ?</h1>
+    <p class="hiw-sub">De la création de compte à votre première session focus, découvrez comment StudyPlace transforme votre expérience d'étude.</p>
+  </div>
+  
+  
+</section>
+
+<!-- ═══════════ STEPS ═══════════ -->
+<section class="steps-section">
+  <div class="steps-inner">
+
+    <!-- Step list (left) -->
+    <div class="steps-list">
+      @for (step of steps; track step.n; let i = $index) {
+        <button
+          class="step-btn"
+          [class.active]="activeStep() === i"
+          (click)="setStep(i)">
+          <div class="step-num" [class.active]="activeStep() === i">{{ step.n }}</div>
+          <div class="step-btn-content">
+            <div>
+              <p class="step-btn-title">{{ step.title }}</p>
+              <p class="step-btn-desc">{{ step.desc }}</p>
+            </div>
+          </div>
+        </button>
+      }
+    </div>
+
+    <!-- Step detail (right) -->
+    <div class="step-detail-panel">
+      <div class="step-detail" [class.visible]="true">
+        <div class="step-detail-num">Étape {{ steps[activeStep()].n }}</div>
+        <h2 class="step-detail-title">{{ steps[activeStep()].title }}</h2>
+        <p class="step-detail-body">{{ steps[activeStep()].detail }}</p>
+        @if (activeStep() < steps.length - 1) {
+          <button class="btn btn-soft" (click)="setStep(activeStep() + 1)">
+            Étape suivante →
+          </button>
+        } @else {
+          <a class="btn btn-primary" routerLink="/register">
+            Créer mon compte
+          </a>
+        }
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ FEATURES GRID ═══════════ -->
+<section class="mini-features">
+  <div class="mini-features-inner">
+    <div class="mini-header">
+      <p class="eyebrow">Tout inclus</p>
+      <h2 class="section-title">Ce que vous obtenez avec <em>StudyPlace</em></h2>
+    </div>
+    <div class="mini-grid">
+      @for (f of features; track f.title) {
+        <div class="mini-card">
+          <div>
+            <p class="mini-title">{{ f.title }}</p>
+            <p class="mini-desc">{{ f.desc }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 class="section-title">Vous avez des <em>questions</em> ?</h2>
+    </div>
+    <div class="faq-list">
+      @for (faq of faqs; track faq.q) {
+        <div class="faq-item" [class.open]="faq.open">
+          <button class="faq-q" (click)="toggleFaq(faq)">
+            <span>{{ faq.q }}</span>
+            <span class="faq-chevron">{{ faq.open ? '−' : '+' }}</span>
+          </button>
+          @if (faq.open) {
+            <div class="faq-a">{{ faq.a }}</div>
+          }
+        </div>
+      }
+    </div>
+    <div class="faq-footer">
+      <p>Vous n'avez pas trouvé votre réponse ?</p>
+      <a class="auth-link" routerLink="/contact">Contactez-nous →</a>
+    </div>
+  </div>
+</section>
+
+<section class="hiw-cta">
+  <div class="hiw-cta-inner">
+    <p class="eyebrow" style="color:var(--amber-light)">Convaincu ?</p>
+    <h2 class="cta-title">Votre première session vous attend.</h2>
+  </div>
+</section>

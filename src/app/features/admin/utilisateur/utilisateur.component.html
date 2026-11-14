@@ -1,0 +1,107 @@
+<div class="page">
+
+  <div class="page-top">
+    <div>
+      <p class="eyebrow">Gestion</p>
+      <h1 class="page-title">Utilisateurs</h1>
+    </div>
+    <div class="count-badge">
+      <span class="count-num">{{ utilisateurs.length }}</span>
+      <span class="count-lbl">inscrits</span>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-wrap">
+      <input class="search-input" type="text" placeholder="Rechercher un utilisateur…" [(ngModel)]="searchQuery"/>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn" [class.active]="filterRole === 'tous'"    (click)="filterRole = 'tous'">Tous</button>
+      <button class="filter-btn" [class.active]="filterRole === 'ETUDIANT'" (click)="filterRole = 'ETUDIANT'">Étudiants</button>
+      <button class="filter-btn" [class.active]="filterRole === 'ADMIN'"    (click)="filterRole = 'ADMIN'">Admins</button>
+    </div>
+    <div class="filter-group">
+      <button class="filter-btn" [class.active]="filterStatut === 'tous'"   (click)="filterStatut = 'tous'">Tous statuts</button>
+      <button class="filter-btn" [class.active]="filterStatut === 'actif'"  (click)="filterStatut = 'actif'">Actifs</button>
+      <button class="filter-btn filter-btn--warn" [class.active]="filterStatut === 'bloque'" (click)="filterStatut = 'bloque'">Bloqués</button>
+    </div>
+  </div>
+
+  <p class="results-lbl">{{ filteredUsers.length }} résultat(s)</p>
+  <div class="table-wrap">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Rôle</th>
+          <th>Réservations</th>
+          <th>Inscrit le</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of filteredUsers; track user.id) {
+          <tr [class.bloque]="user.est_bloque">
+            <td>
+              <div class="user-cell">
+                <div class="avatar">{{ user.prenom[0] }}{{ user.nom[0] }}</div>
+                <div>
+                  <div class="user-name">{{ user.prenom }} {{ user.nom }}</div>
+                  <div class="user-email">{{ user.email }}</div>
+                  @if (user.numero_etudiant) {
+                    <div class="user-num">{{ user.numero_etudiant }}</div>
+                  }
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="tag" [class]="user.role === 'ADMIN' ? 'tag-terra' : 'tag-amber'">
+                {{ user.role }}
+              </span>
+            </td>
+            <td class="center">{{ user.reservations }}</td>
+            <td class="muted">{{ user.dateInscription }}</td>
+            <td>
+              <span class="statut-badge" [class]="user.est_bloque ? 'statut--bloque' : 'statut--actif'">
+                {{ user.est_bloque ? 'Bloqué' : 'Actif' }}
+              </span>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="btn-action" [class]="user.est_bloque ? 'btn-action--green' : 'btn-action--warn'" (click)="toggleBlock(user)" [title]="user.est_bloque ? 'Débloquer' : 'Bloquer'">
+                  {{ user.est_bloque ? 'Débloquer' : 'Bloquer' }}
+                </button>
+                <button class="btn-action btn-action--danger" (click)="askDelete(user.id)" title="Supprimer">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    @if (filteredUsers.length === 0) {
+      <div class="empty-state">
+        <p>Aucun utilisateur trouvé</p>
+      </div>
+    }
+  </div>
+</div>
+
+@if (confirmDeleteId !== null) {
+  <div class="modal-overlay" (click)="cancelDelete()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3 class="modal-title">Supprimer cet utilisateur ?</h3>
+      <p class="modal-desc">Cette action est irréversible. Toutes les réservations associées seront également supprimées.</p>
+      <div class="modal-actions">
+        <button class="btn-modal btn-modal--cancel" (click)="cancelDelete()">Annuler</button>
+        <button class="btn-modal btn-modal--danger" (click)="confirmDelete()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (toastMessage) {
+  <div class="toast">{{ toastMessage }}</div>
+}

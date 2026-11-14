@@ -1,0 +1,372 @@
+/* ─── VARIABLES (à ajuster selon votre charte) ─── */
+:root {
+  --font-display: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --terracotta: #c4713a;
+  --amber-light: #f5cba0;
+  --cream: #fef9f2;
+  --cream2: #fff5eb;
+  --warm-white: #ffffff;
+  --text-primary: #2e241f;
+  --text-secondary: #7a5a4a;
+  --text-muted: #b89a7a;
+  --border: #e5d5c0;
+  --border-warm: #dbbc9b;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+}
+
+/* ─── Layout global ─── */
+.auth-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  padding-top: 64px;
+}
+
+/* ─── Panneau gauche (illustration) ─── */
+.auth-left {
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .auth-left { display: block; }
+}
+
+.auth-left-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-left-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(30,14,6,.75) 0%, rgba(60,30,10,.5) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 48px;
+}
+
+.auth-left-content {
+  color: #fff;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-bottom: 40px;
+}
+
+.auth-quote {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.6;
+  color: rgba(255,255,255,.9);
+  margin-bottom: 12px;
+  border: none;
+}
+
+.auth-cite {
+  font-size: 13px;
+  color: var(--amber-light);
+  font-style: normal;
+}
+
+/* ─── Panneau droit (formulaire) ─── */
+.auth-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  padding: 40px 24px;
+}
+
+.auth-form-wrap {
+  width: 100%;
+  max-width: 420px;
+  animation: fadeInUp .5s cubic-bezier(.22,1,.36,1);
+}
+
+/* ─── En-tête ─── */
+.auth-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--terracotta);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.auth-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.auth-link {
+  color: var(--terracotta);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity .2s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  opacity: .75;
+}
+
+/* ─── Formulaire ─── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.field-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.field-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--warm-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:focus {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(196,113,74,.12);
+}
+
+/* Emplacement pour l'icône (si vous en ajoutez une plus tard) */
+.field-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 16px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Erreur sur le champ */
+.field-group.error .field-input {
+  border-color: #c84030;
+}
+
+.field-error {
+  font-size: 12px;
+  color: #c84030;
+  font-weight: 500;
+}
+
+/* Bouton afficher/masquer le mot de passe */
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  transition: opacity .2s;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-pw::before {
+  content: "👁️";
+  font-size: 18px;
+}
+
+.toggle-pw:hover {
+  opacity: .7;
+}
+
+/* Case à cocher "Se souvenir de moi" */
+.remember-row {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-input {
+  display: none;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border-warm);
+  border-radius: 5px;
+  background: var(--warm-white);
+  transition: all .2s;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.checkbox-input:checked + .checkbox-custom {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.checkbox-input:checked + .checkbox-custom::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.checkbox-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Bannière d'erreur générale */
+.form-error-banner {
+  background: rgba(200,64,48,.1);
+  border: 1px solid rgba(200,64,48,.25);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #b83020;
+  font-weight: 500;
+}
+
+/* Bouton primaire (utilisé dans .btn-primary) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--terracotta);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-body);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #a85c2c;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submit-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 15px;
+  padding: 14px;
+}
+
+.submit-btn:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Spinner de chargement */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive : sur mobile, un seul panneau */
+@media (max-width: 767px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+  .auth-right {
+    padding: 32px 20px;
+  }
+}

@@ -1,0 +1,185 @@
+/* ─────────────────────────────────────────
+   StudyNest – Global Styles
+   ───────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --cream: #fdf8f2;
+  --cream2: #f7f0e6;
+  --warm-white: #fffdf9;
+  --parchment: #ede5d8;
+  --terracotta: #c4714a;
+  --terracotta-light: #e8907a;
+  --amber: #d4933a;
+  --amber-light: #f0b84a;
+  --sage: #7a9e7e;
+  --brown-dark: #3d2b1f;
+  --text-primary: #2c1a0e;
+  --text-secondary: #7a5c45;
+  --text-muted: #b09070;
+  --border: rgba(107, 76, 59, 0.12);
+  --border-warm: rgba(196, 113, 74, 0.2);
+  --shadow-sm: 0 2px 12px rgba(60, 30, 10, 0.06);
+  --shadow-md: 0 8px 32px rgba(60, 30, 10, 0.10);
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream2); }
+::-webkit-scrollbar-thumb { background: var(--parchment); border-radius: 3px; }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(122, 158, 126, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(122, 158, 126, 0); }
+}
+
+@keyframes quoteIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Shared Utilities ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(.22, 1, .36, 1);
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--terracotta-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196, 113, 74, 0.35);
+}
+
+.btn-soft {
+  background: rgba(196, 113, 74, 0.1);
+  color: var(--terracotta);
+}
+.btn-soft:hover {
+  background: rgba(196, 113, 74, 0.18);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--terracotta);
+  border: 1.5px solid var(--terracotta);
+}
+.btn-outline:hover {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+.btn-ghost-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  cursor: pointer;
+  transition: all .25s;
+  backdrop-filter: blur(8px);
+}
+.btn-ghost-white:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+.tag-green  { background: rgba(122, 158, 126, 0.15); color: var(--sage); }
+.tag-amber  { background: rgba(212, 147, 58, 0.15);  color: var(--amber); }
+.tag-terra  { background: rgba(196, 113, 74, 0.12);  color: var(--terracotta); }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--terracotta);
+}

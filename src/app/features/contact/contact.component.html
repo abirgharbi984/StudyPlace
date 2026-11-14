@@ -1,0 +1,153 @@
+<div class="contact-page">
+  <!-- Header -->
+  <header class="contact-header">
+    <div class="header-content">
+      <p class="eyebrow">Contact</p>
+      <h1 class="header-title">Parlons de vos<br><em>besoins d'étude</em></h1>
+      <p class="header-subtitle">
+        Une question sur nos espaces, une suggestion ou un problème technique ? 
+        Notre équipe est là pour vous aider.
+      </p>
+    </div>
+  </header>
+
+  <div class="contact-container">
+    <div class="contact-grid">
+      <div class="form-section">
+        <div class="form-card">
+          <h2 class="form-title">Envoyez-nous un message</h2>
+          @if (submitSuccess) {
+            <div class="success-message">
+              <h3>Message envoyé avec succès !</h3>
+              <p>Nous vous répondrons dans les plus brefs délais.</p>
+              <button class="btn btn-soft" (click)="resetForm()">
+                Nouveau message
+              </button>
+            </div>
+          }
+
+          <!-- Formulaire -->
+          @if (!submitSuccess) {
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+              <!-- Nom -->
+              <div class="form-group">
+                <label for="name" class="form-label">
+                  Nom complet <span class="required">*</span>
+                </label>
+                <div class="input-wrapper" [class.error]="isFieldInvalid('name')" [class.success]="isFieldValid('name')">
+                  <input
+                    type="text"
+                    id="name"
+                    formControlName="name"
+                    class="form-input"
+                    autocomplete="name">
+                </div>
+                @if (isFieldInvalid('name')) {
+                  <p class="field-error">{{ getErrorMessage('name') }}</p>
+                }
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="email" class="form-label">
+                  Email <span class="required">*</span>
+                </label>
+                <div class="input-wrapper" [class.error]="isFieldInvalid('email')" [class.success]="isFieldValid('email')">
+                  <input
+                    type="email"
+                    id="email"
+                    formControlName="email"
+                    class="form-input"
+                    autocomplete="email">
+                </div>
+                @if (isFieldInvalid('email')) {
+                  <p class="field-error">{{ getErrorMessage('email') }}</p>
+                }
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">
+                  Message <span class="required">*</span>
+                </label>
+                <div class="input-wrapper textarea-wrapper" [class.error]="isFieldInvalid('message')" [class.success]="isFieldValid('message')">
+                  <textarea
+                    id="message"
+                    formControlName="message"
+                    class="form-input form-textarea"
+                    rows="5"
+                    [maxlength]="1000"></textarea>
+                </div>
+                <div class="textarea-footer">
+                  @if (isFieldInvalid('message')) {
+                    <p class="field-error">{{ getErrorMessage('message') }}</p>
+                  }
+                  <span class="char-count">
+                    {{ f['message'].value?.length || 0 }}/1000
+                  </span>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="btn btn-primary submit-btn"
+                [disabled]="isSubmitting">
+                @if (isSubmitting) {
+                  <span class="spinner"></span>
+                  Envoi en cours...
+                } @else {
+                  Envoyer le message
+                }
+              </button>
+            </form>
+          }
+        </div>
+      </div>
+
+      <!-- Sidebar Info -->
+      <aside class="info-section">
+        <!-- Informations de contact -->
+        <div class="info-card">
+          <h3 class="info-title">Nos coordonnées</h3>
+          
+          <div class="info-item">
+            <div>
+              <p class="info-label">Email</p>
+              <a [href]="'mailto:' + contactInfo.email" class="info-link">
+                {{ contactInfo.email }}
+              </a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <p class="info-label">Téléphone</p>
+              <a [href]="'tel:' + contactInfo.phone" class="info-link">
+                {{ contactInfo.phone }}
+              </a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <p class="info-label">Adresse</p>
+              <p class="info-text">{{ contactInfo.address }}</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <p class="info-label">Horaires</p>
+              <p class="info-text">{{ contactInfo.hours }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-card">
+          <div class="map-placeholder">
+            <p>Plan d'accès</p>
+            <span class="map-subtitle">Radès, Ben Arous Governorate</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>

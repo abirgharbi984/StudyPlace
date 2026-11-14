@@ -1,0 +1,104 @@
+<!-- ════════════════ HERO ════════════════ -->
+<section class="hero">
+
+  <!-- Background slides -->
+  @for (img of heroImages; track $index) {
+    <div class="hero-bg"
+         [class.active]="$index === activeHeroIndex"
+         [style.background-image]="'url(' + img + ')'">
+    </div>
+  }
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bibliothèque Universitaire</div>
+    <h1 class="hero-title">
+      Trouvez votre<br>
+      <em>espace idéal</em>
+    </h1>
+    <p class="hero-sub">
+      Réservez une place, entrez en focus profond et suivez vos progrès.<br>
+      Votre coin étude vous attend.
+    </p>
+    
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-n">247</span>
+        <span class="stat-l">places au total</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-n">4</span>
+        <span class="stat-l">espaces ouverts</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat">
+        <span class="stat-n">94%</span>
+        <span class="stat-l">satisfaction</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="hero-dots">
+    @for (img of heroImages; track $index) {
+      <button class="hero-dot"
+              [class.active]="$index === activeHeroIndex"
+              (click)="setHero($index)">
+      </button>
+    }
+  </div>
+
+</section>
+
+<!-- ════════════════ QUOTE ════════════════ -->
+<section class="quote-section">
+  <div class="quote-section-inner">
+    <p class="q-label">✦ Citation du moment</p>
+    <div class="quote-card">
+      <div class="quote-deco">"</div>
+      <p class="quote-text">{{ currentQuote.text }}</p>
+      <div class="quote-footer">
+        <span class="quote-author">— {{ currentQuote.author }}</span>
+        <span class="tag tag-terra">{{ currentQuote.category }}</span>
+      </div>
+      <button class="quote-refresh" (click)="nextQuote()" title="Prochaine citation">↻</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FEATURES ════════════════ -->
+<section class="features-section">
+  <div class="features-inner">
+    <div>
+      <p class="eyebrow">Fonctionnalités</p>
+      <h2 class="section-title">Pensé pour<br><em>votre réussite</em></h2>
+      <p class="features-sub">
+        StudyNest va au-delà d'une simple réservation.
+        C'est votre compagnon d'études intelligent.
+      </p>
+    </div>
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <h4 class="feature-title">{{ f.title }}</h4>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ BANNER ════════════════ -->
+<section class="photo-banner">
+  <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&q=80"
+       alt="Bibliothèque" class="banner-img" loading="lazy" />
+  <div class="banner-overlay">
+    <div>
+      <p class="banner-eyebrow">Votre sanctuaire d'apprentissage</p>
+      <h2 class="banner-title">Chaque session compte.</h2>
+      <a class="btn btn-primary" routerLink="/register">Commencer maintenant</a>
+    </div>
+  </div>
+</section>
